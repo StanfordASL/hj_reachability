@@ -13,8 +13,8 @@ class BoundaryConditionsTest(absltest.TestCase):
         np.random.seed(0)
 
     def test_nearest_index_wraps_after_rounding(self):
-        grid = _grid.Grid.from_lattice_parameters_and_boundary_conditions(
-            sets.Box(jnp.zeros(2), jnp.ones(2)), (5, 8), periodic_dims=1)
+        grid_domain = sets.Box(jnp.zeros(2), jnp.ones(2))
+        grid = _grid.Grid.from_lattice_parameters_and_boundary_conditions(grid_domain, (5, 8), periodic_dims=1)
         states = jnp.array([[0.25, 0.99], [0.5, -0.01], [1., 2.99], [0.75, 0.89]])
         indices = jax.jit(jax.vmap(grid.nearest_index))(states)
         np.testing.assert_array_equal(indices, [[1, 0], [2, 0], [4, 0], [3, 7]])
