@@ -109,7 +109,9 @@ class Grid:
 
     def nearest_index(self, state: Array) -> Array:
         """Returns the result of rounding `self.position(state)` to the nearest grid index."""
-        return jnp.round(self.position(state)).astype(jnp.int32)
+        index = jnp.round(self.position(state)).astype(jnp.int32)
+        # The upper endpoint rounds to the first node on periodic axes.
+        return jnp.where(self._is_periodic_dim & (index == np.array(self.shape)), 0, index)
 
     def interpolate(self, values, state):
         """Interpolates `values` (possibly multidimensional per node) defined over the grid at the given `state`."""
